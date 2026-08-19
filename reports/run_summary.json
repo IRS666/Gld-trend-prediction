@@ -1,0 +1,95 @@
+{
+  "project": "GLD trend prediction",
+  "data_source": "local CSV supplied at run time",
+  "ticker": "GLD",
+  "forecast_horizon_days": 5,
+  "return_threshold": 0.0,
+  "feature_count_initial": 98,
+  "feature_count_selected": 8,
+  "selected_features": [
+    "price_change_21d",
+    "return_skew_28d",
+    "intraday_mean_14d",
+    "intraday_mean_42d",
+    "return_skew_42d",
+    "intraday_mean_28d",
+    "gap_mean_42d",
+    "price_change_42d"
+  ],
+  "rows": {
+    "clean_prices": 1601,
+    "modeling_dataset": 1554,
+    "train": 927,
+    "validation": 306,
+    "test": 311,
+    "purged": 10
+  },
+  "dates": {
+    "train_start": "2020-03-04",
+    "train_end": "2023-11-06",
+    "validation_start": "2023-11-14",
+    "validation_end": "2025-02-04",
+    "test_start": "2025-02-12",
+    "test_end": "2026-05-08"
+  },
+  "best_cv_roc_auc": 0.5920958078554992,
+  "best_parameters": {
+    "subsample": 0.75,
+    "reg_lambda": 1.0,
+    "reg_alpha": 0.05,
+    "n_estimators": 350,
+    "min_child_weight": 3,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "gamma": 0.1,
+    "colsample_bytree": 0.8
+  },
+  "validation_roc_auc": 0.5834415584415584,
+  "selected_threshold": 0.605,
+  "validation_metrics": {
+    "roc_auc": 0.5834415584415584,
+    "accuracy": 0.5620915032679739,
+    "balanced_accuracy": 0.6003246753246754,
+    "precision": 0.7583333333333333,
+    "recall": 0.4642857142857143,
+    "f1": 0.5759493670886076,
+    "confusion_matrix": [
+      [
+        81,
+        29
+      ],
+      [
+        105,
+        91
+      ]
+    ]
+  },
+  "test_metrics": {
+    "roc_auc": 0.5861450107681263,
+    "accuracy": 0.4790996784565916,
+    "balanced_accuracy": 0.5441717516152189,
+    "precision": 0.7126436781609196,
+    "recall": 0.31155778894472363,
+    "f1": 0.43356643356643354,
+    "confusion_matrix": [
+      [
+        87,
+        25
+      ],
+      [
+        137,
+        62
+      ]
+    ]
+  },
+  "data_quality": {
+    "rows_received": 1601,
+    "duplicate_dates": 0,
+    "rows_with_missing_values": 0,
+    "invalid_rows_removed": 0,
+    "rows_after_cleaning": 1601,
+    "first_date": "2020-01-02",
+    "last_date": "2026-05-15"
+  },
+  "methodology_note": "The final test partition was not used for feature, model, or threshold selection."
+}

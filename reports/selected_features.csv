@@ -1,0 +1,9 @@
+feature
+price_change_21d
+return_skew_28d
+intraday_mean_14d
+intraday_mean_42d
+return_skew_42d
+intraday_mean_28d
+gap_mean_42d
+price_change_42d

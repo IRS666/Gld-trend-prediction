@@ -1,0 +1,49 @@
+project:
+  random_state: 42
+  output_dir: reports
+
+data:
+  ticker: GLD
+  start: "2018-01-01"
+  end: null
+  local_path: data/raw/GLD.csv
+
+target:
+  horizon_days: 5
+  return_threshold: 0.0
+
+split:
+  train_fraction: 0.60
+  validation_fraction: 0.20
+  purge_gap: 5
+
+features:
+  windows: [3, 5, 7, 10, 14, 21, 28, 42]
+  clip_lower_quantile: 0.01
+  clip_upper_quantile: 0.99
+
+selection:
+  correlation_threshold: 0.90
+  filter_top_k: 24
+  wrapper_min_features: 8
+  cv_splits: 5
+  l1_c: 0.30
+
+model:
+  search_iterations: 30
+  cv_splits: 5
+  parameters:
+    n_estimators: [150, 200, 250, 300, 350]
+    learning_rate: [0.02, 0.03, 0.05, 0.08]
+    max_depth: [2, 3, 4]
+    min_child_weight: [1, 3, 5, 7]
+    gamma: [0.0, 0.1, 0.2, 0.3]
+    subsample: [0.65, 0.75, 0.85, 1.0]
+    colsample_bytree: [0.6, 0.8, 1.0]
+    reg_alpha: [0.0, 0.05, 0.1, 0.2]
+    reg_lambda: [1.0, 2.0, 5.0]
+
+evaluation:
+  threshold_min: 0.30
+  threshold_max: 0.70
+  threshold_steps: 81
